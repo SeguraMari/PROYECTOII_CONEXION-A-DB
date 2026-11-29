@@ -324,31 +324,35 @@ public class PagosMensualesModel {
             return cantidadGenerada;
         }
 
+        ArrayList<String> listaCedulas = new ArrayList<>();
+
         try {
 
             String sql = "SELECT DISTINCT cedula FROM BeneficiosEstudiantes";
 
             PreparedStatement consulta = conexion.prepareStatement(sql);
-
             ResultSet resultado = consulta.executeQuery();
 
             while (resultado.next()) {
-
-                String cedula = resultado.getString("cedula");
-
-                if (generarPagoMensual(cedula, mes, anio)) {
-                    cantidadGenerada++;
-                }
+                listaCedulas.add(resultado.getString("cedula"));
             }
 
             resultado.close();
             consulta.close();
             conexion.close();
 
+            // Generar los pagos después de cerrar la consulta
+            for (int i = 0; i < listaCedulas.size(); i++) {
+
+                String cedula = listaCedulas.get(i);
+
+                if (generarPagoMensual(cedula, mes, anio)) {
+                    cantidadGenerada++;
+                }
+            }
+
         } catch (SQLException e) {
-
             System.out.println("Error al generar la planilla: " + e.getMessage());
-
         }
 
         return cantidadGenerada;

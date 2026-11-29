@@ -13,6 +13,7 @@ import pojo.Estudiante;
  */
 public class EstudianteModel {
 
+    //Obtiene los est de MySQL.
     public DefaultTableModel mostrarEstudiantes() {
 
         String[] titulos = {
@@ -68,6 +69,7 @@ public class EstudianteModel {
         return modelo;
     }
 
+    //Inserta un estudiante nuevo
     public boolean insertarEstudiante(Estudiante estudiante) {
 
         Connection conexion = DataBaseConnection.getConnection();
@@ -118,6 +120,7 @@ public class EstudianteModel {
 
     }
 
+    //Actualiza sus datos utilizando el carnet
     public boolean modificarEstudiante(Estudiante estudiante) {
 
         Connection conexion = DataBaseConnection.getConnection();
@@ -128,29 +131,28 @@ public class EstudianteModel {
 
         try {
 
-            String sql = "UPDATE Estudiantes SET cedula = ?, nombre = ?, fechNac = ?, direccion = ?, telefono = ?, email = ?, fechIngreso = ?, fechEgreso = ?, idCarrera = ? WHERE carnet = ?";
+            String sql = "UPDATE Estudiantes SET nombre = ?, fechNac = ?, direccion = ?, telefono = ?, email = ?, fechIngreso = ?, fechEgreso = ?, idCarrera = ? WHERE carnet = ?";
 
             PreparedStatement consulta = conexion.prepareStatement(sql);
 
-            consulta.setString(1, estudiante.getCedula());
-            consulta.setString(2, estudiante.getNombre());
+            consulta.setString(1, estudiante.getNombre());
 
-            consulta.setDate(3, new java.sql.Date(estudiante.getFechNac().getTime()));
+            consulta.setDate(2, new java.sql.Date(estudiante.getFechNac().getTime()));
 
-            consulta.setString(4, estudiante.getDireccion());
-            consulta.setString(5, estudiante.getTelefono());
-            consulta.setString(6, estudiante.getEmail());
+            consulta.setString(3, estudiante.getDireccion());
+            consulta.setString(4, estudiante.getTelefono());
+            consulta.setString(5, estudiante.getEmail());
 
-            consulta.setDate(7, new java.sql.Date(estudiante.getFechIngreso().getTime()));
+            consulta.setDate(6, new java.sql.Date(estudiante.getFechIngreso().getTime()));
 
             if (estudiante.getFechEgreso() != null) {
-                consulta.setDate(8, new java.sql.Date(estudiante.getFechEgreso().getTime()));
+                consulta.setDate(7, new java.sql.Date(estudiante.getFechEgreso().getTime()));
             } else {
-                consulta.setDate(8, null);
+                consulta.setDate(7, null);
             }
 
-            consulta.setInt(9, estudiante.getCarrera());
-            consulta.setString(10, estudiante.getCarnet());
+            consulta.setInt(8, estudiante.getCarrera());
+            consulta.setString(9, estudiante.getCarnet());
 
             int resultado = consulta.executeUpdate();
 
@@ -168,6 +170,7 @@ public class EstudianteModel {
 
     }
 
+    //Elimina un estudiante mediante su carnet
     public boolean eliminarEstudiante(String carnet) {
 
         Connection conexion = DataBaseConnection.getConnection();
@@ -193,10 +196,15 @@ public class EstudianteModel {
 
         } catch (SQLException e) {
 
-            System.out.println("Error al eliminar estudiante: " + e.getMessage());
-            return false;
+            if (e.getErrorCode() == 1451) {
+                System.out.println("No se puede eliminar el estudiante porque tiene pagos mensuales registrados.");
+            } else {
+                System.out.println("Error al eliminar estudiante: " + e.getMessage());
+            }
 
+            return false;
         }
+
     }
 
 }

@@ -13,6 +13,7 @@ import pojo.BeneficiosEstudiantes;
  */
 public class BeneficiosEstudiantesModel {
 
+    //
     public ArrayList<BeneficiosEstudiantes> mostrarBeneficiosEstudiante(String cedula) {
 
         ArrayList<BeneficiosEstudiantes> lista = new ArrayList<>();

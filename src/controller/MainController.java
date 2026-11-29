@@ -185,6 +185,11 @@ public class MainController implements ActionListener {
         }
 
         if (e.getSource() == frmPrincipal.btnPagoMensual) {
+
+            pagoMensualController.cargarEstudiantes();
+
+            pagoMensualController.cargarTabla();
+
             dlgPagoMensual.setLocationRelativeTo(frmPrincipal);
             dlgPagoMensual.setVisible(true);
         }

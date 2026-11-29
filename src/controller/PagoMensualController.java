@@ -2,6 +2,8 @@ package controller;
 
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
 import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -15,7 +17,7 @@ import view.DlgPagoMensual;
  *
  * @author Graciela
  */
-public class PagoMensualController implements ActionListener {
+public class PagoMensualController implements ActionListener, KeyListener {
 
     private PagosMensuales pago;
     private PagosMensualesModel pagoModel;
@@ -56,6 +58,10 @@ public class PagoMensualController implements ActionListener {
         cargarMeses();
         configurarTabla();
         cargarTabla();
+
+        this.dlgA.cmbEstudiante.addActionListener(this);
+        this.dlgA.cmbMes.addActionListener(this);
+        this.dlgA.txtAnio.addKeyListener(this);
 
         //Mostrará la fecha actual
         dlgA.txtFechActual.setText(
@@ -176,7 +182,6 @@ public class PagoMensualController implements ActionListener {
         if (dlgA.chkEst.isSelected()) {
 
             if (dlgA.cmbEstudiante.getSelectedItem() == null) {
-                JOptionPane.showMessageDialog(dlgA, "Seleccione un estudiante.");
                 return;
             }
 
@@ -194,15 +199,22 @@ public class PagoMensualController implements ActionListener {
         }
 
         if (dlgA.chkMes.isSelected()) {
-            mes = dlgA.cmbMes.getSelectedItem().toString();
+
+            if (dlgA.cmbMes.getSelectedItem() != null) {
+                mes = dlgA.cmbMes.getSelectedItem().toString();
+            }
         }
 
         if (dlgA.chkAnio.isSelected()) {
 
+            if (dlgA.txtAnio.getText().trim().isEmpty()) {
+                cargarTabla();
+                return;
+            }
+
             try {
                 anio = Integer.parseInt(dlgA.txtAnio.getText());
             } catch (NumberFormatException e) {
-                JOptionPane.showMessageDialog(dlgA, "Ingrese un año válido.");
                 return;
             }
         }
@@ -293,7 +305,13 @@ public class PagoMensualController implements ActionListener {
                 || e.getSource() == dlgA.chkAnio) {
 
             habilitarFiltros();
+            mostrarMensualidades();
+        }
 
+        if (e.getSource() == dlgA.cmbEstudiante
+                || e.getSource() == dlgA.cmbMes) {
+
+            mostrarMensualidades();
         }
 
         if (e.getSource() == dlgA.btnMostrarMensualidades) {
@@ -304,6 +322,24 @@ public class PagoMensualController implements ActionListener {
             generarPago();
         }
 
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
+
+    }
+
+    @Override
+    public void keyPressed(KeyEvent e) {
+
+    }
+
+    @Override
+    public void keyReleased(KeyEvent e) {
+
+        if (e.getSource() == dlgA.txtAnio) {
+            mostrarMensualidades();
+        }
     }
 
 }

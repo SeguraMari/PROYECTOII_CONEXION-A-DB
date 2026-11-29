@@ -56,8 +56,9 @@ public class EstudiantesController implements ActionListener, KeyListener {
     }
 
     /**
-     * Se utiliza para que el controlador solicite los Estudiantes a
-     * EstudiantesModel y coloque los datos en la tblEstudiantes.
+     * Actualiza la tabla de estudiantes. Se utiliza para que el controlador
+     * solicite los Estudiantes a EstudiantesModel y coloque los datos en la
+     * tblEstudiantes.
      */
     public void cargarTabla() {
 
@@ -258,7 +259,7 @@ public class EstudiantesController implements ActionListener, KeyListener {
 
                 dlgB.setLocationRelativeTo(dlgA);
                 dlgB.setVisible(true);
-                
+
             } else {
 
                 JOptionPane.showMessageDialog(dlgA,
@@ -293,7 +294,7 @@ public class EstudiantesController implements ActionListener, KeyListener {
                     } else {
 
                         JOptionPane.showMessageDialog(dlgA,
-                                "No se pudo eliminar el estudiante.");
+                                "No se puede eliminar este estudiante porque tiene pagos mensuales registrados.");
                     }
                 }
 
@@ -307,6 +308,7 @@ public class EstudiantesController implements ActionListener, KeyListener {
 
     }
 
+    // Carga las carreras disponibles en el formulario.
     public void cargarCarreras() {
 
         CarrerasModel carrerasModel = new CarrerasModel();
@@ -324,7 +326,8 @@ public class EstudiantesController implements ActionListener, KeyListener {
     }
 
     /**
-     * Busca el nombre seleccionado en la lista de carreras y devuelve su ID.
+     * Busca el ID de una carrera a partir de su nombre. Busca el nombre
+     * seleccionado en la lista de carreras y devuelve su ID.
      *
      * @param nombreCarrera
      * @return Id de carrera.
@@ -349,6 +352,7 @@ public class EstudiantesController implements ActionListener, KeyListener {
         return 0;
     }
 
+    //Obtiene el nombre de una carrera a partir de su ID.
     public String obtenerNombreCarrera(int idCarrera) {
 
         CarrerasModel carrerasModel = new CarrerasModel();
@@ -382,6 +386,7 @@ public class EstudiantesController implements ActionListener, KeyListener {
     @Override
     public void keyReleased(KeyEvent e) {
 
+        //Permite buscar estudiantes por nombre
         DefaultTableModel modeloCompleto = estModel.mostrarEstudiantes();
 
         DefaultTableModel modeloFiltrado = new DefaultTableModel(

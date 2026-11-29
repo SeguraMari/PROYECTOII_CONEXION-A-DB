@@ -8,7 +8,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-import java.util.ArrayList;
+//import java.util.ArrayList;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -63,6 +63,8 @@ public class BeneficiosController implements ActionListener, KeyListener {
     @Override
     public void actionPerformed(ActionEvent e) {
 
+        System.out.println("Entro al actionPerformed");
+
         // Botón Nuevo
         if (e.getSource() == dlgA.btnNuevo) {
 
@@ -90,7 +92,12 @@ public class BeneficiosController implements ActionListener, KeyListener {
             dlgB.txtMontBenefit.setText("");
         }
 
+        //Botón Guardar
         if (e.getSource() == dlgB.btnGuardar) {
+
+            System.out.println("Entro al boton Guardar");
+
+            System.out.println("Operacion: " + operacion);
 
             if (dlgB.txtNomBeneficio.getText().isEmpty()
                     || dlgB.txtDescrip.getText().isEmpty()
@@ -174,41 +181,42 @@ public class BeneficiosController implements ActionListener, KeyListener {
 
             }
 
-            if (e.getSource() == dlgA.btnEditar) {
-
-                if (dlgA.tblBenefit.getSelectedRowCount() == 1) {
-
-                    int fila = dlgA.tblBenefit.getSelectedRow();
-
-                    operacion = 2;
-
-                    beneficio = new Beneficios();
-
-                    beneficio.setIdBeneficio(Integer.parseInt(
-                            dlgA.tblBenefit.getValueAt(fila, 0).toString()));
-
-                    dlgB.txtNomBeneficio.setText(
-                            dlgA.tblBenefit.getValueAt(fila, 1).toString());
-
-                    dlgB.txtDescrip.setText(
-                            dlgA.tblBenefit.getValueAt(fila, 2).toString());
-
-                    dlgB.txtMontBenefit.setText(
-                            dlgA.tblBenefit.getValueAt(fila, 3).toString());
-
-                    dlgB.setLocationRelativeTo(dlgA);
-                    dlgB.setVisible(true);
-
-                } else {
-
-                    JOptionPane.showMessageDialog(dlgA,
-                            "Debe seleccionar un beneficio.");
-                }
-
-            }
-
         }
 
+        //Botón Editar
+        if (e.getSource() == dlgA.btnEditar) {
+
+            if (dlgA.tblBenefit.getSelectedRowCount() == 1) {
+
+                int fila = dlgA.tblBenefit.getSelectedRow();
+
+                operacion = 2;
+
+                beneficio = new Beneficios();
+
+                beneficio.setIdBeneficio(Integer.parseInt(
+                        dlgA.tblBenefit.getValueAt(fila, 0).toString()));
+
+                dlgB.txtNomBeneficio.setText(
+                        dlgA.tblBenefit.getValueAt(fila, 1).toString());
+
+                dlgB.txtDescrip.setText(
+                        dlgA.tblBenefit.getValueAt(fila, 2).toString());
+
+                dlgB.txtMontBenefit.setText(
+                        dlgA.tblBenefit.getValueAt(fila, 3).toString());
+
+                dlgB.setLocationRelativeTo(dlgA);
+                dlgB.setVisible(true);
+
+            } else {
+
+                JOptionPane.showMessageDialog(dlgA,
+                        "Debe seleccionar un beneficio.");
+            }
+        }
+
+        //Botón Eliminar
         if (e.getSource() == dlgA.btnEliminar) {
 
             if (dlgA.tblBenefit.getSelectedRowCount() == 1) {
@@ -251,15 +259,13 @@ public class BeneficiosController implements ActionListener, KeyListener {
 
     @Override
     public void keyTyped(KeyEvent e) {
-        
+
     }
-        
 
     @Override
     public void keyPressed(KeyEvent e) {
-        
+
     }
-        
 
     @Override
     public void keyReleased(KeyEvent e) {
@@ -270,7 +276,7 @@ public class BeneficiosController implements ActionListener, KeyListener {
                 new String[]{"ID", "Nombre", "Descripción", "Monto"}, 0);
         String buscar = dlgA.txtBuscar.getText().toLowerCase();
 
-       System.out.println("Texto buscado: " + buscar);
+        System.out.println("Texto buscado: " + buscar);
 
         for (int i = 0; i < modeloCompleto.getRowCount(); i++) {
 
@@ -292,5 +298,5 @@ public class BeneficiosController implements ActionListener, KeyListener {
         dlgA.tblBenefit.setModel(modeloFiltrado);
 
     }
-    
+
 }

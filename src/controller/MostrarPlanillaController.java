@@ -3,6 +3,7 @@ package controller;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import model.PagosMensualesModel;
 import pojo.PagosMensuales;
@@ -57,6 +58,10 @@ public class MostrarPlanillaController implements ActionListener {
 
         modeloTabla.setRowCount(0);
 
+        System.out.println("Modelo de la tabla: " + modeloTabla);
+        System.out.println("Modelo asignado a JTable: "
+                + dlgA.tblPlanilla.getModel());
+
         double totalGeneral = 0;
 
         for (int i = 0; i < lista.size(); i++) {
@@ -81,10 +86,14 @@ public class MostrarPlanillaController implements ActionListener {
             totalGeneral = totalGeneral + pago.getTotalBenefits();
         }
 
-        dlgA.lblMes.setText(mes);
-        dlgA.lblAnio.setText(String.valueOf(anio));
+        dlgA.txtMes.setText(mes);
+        dlgA.txtAnio.setText(String.valueOf(anio));
 
-        dlgA.lblTotalGeneral.setText(String.valueOf(totalGeneral));
+        dlgA.txtTotBenefit.setText(String.valueOf(totalGeneral));
+
+        dlgA.tblPlanilla.setModel(modeloTabla);
+        dlgA.tblPlanilla.revalidate();
+        dlgA.tblPlanilla.repaint();
     }
 
     @Override

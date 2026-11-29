@@ -221,8 +221,8 @@ public class DlgMostrarPlanilla extends javax.swing.JDialog {
     public javax.swing.JLabel lblMes;
     public javax.swing.JLabel lblTotalGeneral;
     public javax.swing.JTable tblPlanilla;
-    private javax.swing.JTextField txtAnio;
-    private javax.swing.JTextField txtMes;
+    public javax.swing.JTextField txtAnio;
+    public javax.swing.JTextField txtMes;
     public javax.swing.JTextField txtTotBenefit;
     // End of variables declaration//GEN-END:variables
 }
