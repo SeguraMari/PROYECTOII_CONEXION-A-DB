@@ -13,7 +13,10 @@ import view.DlgCarrerasView;
 import view.DlgNuevaCarrera;
 
 /**
- *
+ *Controlador encargado de gestionar las operaciones relacionadas
+ * con las carreras
+ * Permite registrar, modificar, eliminar, mostrar y buscar carreras.
+ * 
  * @author Graciela
  */
 public class CarrerasController implements ActionListener, KeyListener {
@@ -49,7 +52,10 @@ public class CarrerasController implements ActionListener, KeyListener {
 
     }
 
-    //Carga las carreras en la tabla
+   /**
+     * Obtiene las carreras registradas mediante el modelo y las muestra
+     * en la tabla de la ventana principal.
+     */
     public void cargarTabla() {
 
         modelT = carrModel.mostrarCarreras();

@@ -5,6 +5,14 @@ package pojo;
 import java.util.Date;
 
 /**
+ * Clase abstracta que representa la información personal
+ * de las personas dentro del sistema de gestión estudiantil
+ *
+ * Contiene los atributos personales como cédula, nombre,
+ * fecha de nacimiento, dirección, teléfono y correo electrónico.
+ *
+ * Esta clase sirve como base para otras clases que hereden
+ * sus atributos y métodos
  *
  * @author Graciela
  */

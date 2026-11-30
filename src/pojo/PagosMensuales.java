@@ -3,6 +3,12 @@ package pojo;
 import java.util.Date;
 
 /**
+ * Clase que representa los pagos mensuales de los estudiantes
+ * dentro del sistema de gestión estudiantil.
+ *
+ * Contiene la información del pago, las fechas correspondientes,
+ * el estudiante asociado, el total de beneficios,
+ * las deducciones aplicadas y el pago neto.
  *
  * @author Graciela
  */
@@ -79,6 +85,11 @@ public class PagosMensuales {
         return estudiante;
     }
 
+    /**
+     * Establece el estudiante asociado al pago
+     *
+     * @param estudiante estudiante asociado al pago
+     */
     public void setEstudiante(String estudiante) {
         this.estudiante = estudiante;
     }
@@ -91,6 +102,11 @@ public class PagosMensuales {
         this.totalBenefits = totalBenefits;
     }
 
+    /**
+     * Obtiene el monto de la deducción del seguro
+     *
+     * @return monto de la deducción del seguro
+     */
     public double getDeducSeguro() {
         return deducSeguro;
     }
@@ -99,6 +115,11 @@ public class PagosMensuales {
         this.deducSeguro = deducSeguro;
     }
 
+    /**
+     * Obtiene el monto de la deducción de renta
+     *
+     * @return monto de la deducción de renta
+     */
     public double getDeducRenta() {
         return deducRenta;
     }

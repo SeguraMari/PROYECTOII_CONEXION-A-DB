@@ -8,12 +8,21 @@ import java.util.ArrayList;
 import pojo.BeneficiosEstudiantes;
 
 /**
+ * Clase encargada de realizar las operaciones de consulta, inserción
+ * y eliminación de beneficios asignados a los estudiantes en la base de datos.
  *
  * @author Graciela
  */
 public class BeneficiosEstudiantesModel {
 
-    //
+    /**
+     * Consulta los beneficios que tiene asignados un estudiante
+     * utilizando su número de cédula.
+     *
+     * @param cedula número de cédula del estudiante que se desea consultar.
+     * @return lista de beneficios asignados al estudiante. Si ocurre un error
+     * de conexión, retorna una lista vacía.
+     */
     public ArrayList<BeneficiosEstudiantes> mostrarBeneficiosEstudiante(String cedula) {
 
         ArrayList<BeneficiosEstudiantes> lista = new ArrayList<>();
@@ -59,6 +68,15 @@ public class BeneficiosEstudiantesModel {
 
     }
 
+    /**
+     * Inserta una nueva asignación de beneficio para un estudiante
+     * en la base de datos.
+     *
+     * @param benefitEst objeto que contiene la cédula del estudiante
+     * y el identificador del beneficio que se desea asignar.
+     * @return true si la asignación se inserta correctamente o false
+     * si no se realiza la operación.
+     */
     public boolean insertarBeneficioEstudiante(BeneficiosEstudiantes benefitEst) {
 
         Connection conexion = DataBaseConnection.getConnection();
@@ -92,6 +110,15 @@ public class BeneficiosEstudiantesModel {
 
     }
 
+    
+    /**
+     * Elimina una asignación de beneficio de la base de datos
+     * utilizando el identificador.
+     *
+     * @param idBeneficioEst identificador de la asignación que se desea eliminar.
+     * @return true si se elimina correctamente o false si no se realiza
+     * la operación.
+     */
     public boolean eliminarBeneficioEstudiante(int idBeneficioEst) {
 
         Connection conexion = DataBaseConnection.getConnection();

@@ -45,7 +45,7 @@ public class DlgCarrerasView extends javax.swing.JDialog {
         txtRegs = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("Gestión de Pacientes");
+        setTitle("Gestión de Carreras");
 
         jPanel1.setBackground(new java.awt.Color(0, 153, 255));
         jPanel1.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));

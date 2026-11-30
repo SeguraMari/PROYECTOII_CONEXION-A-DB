@@ -2,7 +2,11 @@
 package pojo;
 
 /**
+ *Clase que representa las carreras disponibles dentro del sistema de gestión estudiantil.
  *
+ * Contiene el identificador, nombre y grado
+ * correspondiente a cada carrera.
+ * 
  * @author Graciela
  */
 public class Carreras {

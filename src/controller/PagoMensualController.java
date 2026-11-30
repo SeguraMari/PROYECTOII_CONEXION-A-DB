@@ -14,6 +14,9 @@ import view.DlgMostrarPlanilla;
 import view.DlgPagoMensual;
 
 /**
+ * Controlador encargado de administrar el módulo de pagos mensuales
+ * Permite generar pagos, consultar mensualidades mediante filtros y mostrar
+ * la planilla correspondiente a un mes y año determinados.
  *
  * @author Graciela
  */
@@ -28,6 +31,12 @@ public class PagoMensualController implements ActionListener, KeyListener {
     private DlgMostrarPlanilla dlgPlanilla;
     private MostrarPlanillaController planillaController;
 
+    
+     /**
+     * Construye el controlador de pagos mensuales, inicializa la ventana de
+     * planilla, registra los eventos de los componentes y carga la información
+     * inicial.
+     */
     public PagoMensualController(PagosMensuales pago,
             PagosMensualesModel pagoModel,
             EstudianteModel estModel,
@@ -71,8 +80,8 @@ public class PagoMensualController implements ActionListener, KeyListener {
     }
 
     /**
-     * Este método obtiene los estudiantes de la BD y muestra sus nombres en el
-     * ComboBox de estudiantes.
+     * Obtiene los estudiantes de la base de datos y muestra sus nombres
+     * en el Combo correspondiente
      */
     public void cargarEstudiantes() {
 
@@ -88,6 +97,10 @@ public class PagoMensualController implements ActionListener, KeyListener {
         }
     }
 
+    /**
+     * Carga los meses del año en los Combo
+     * utilizados para consultar y generar las planillas.
+     */
     public void cargarMeses() {
 
         String[] meses = {
@@ -104,9 +117,9 @@ public class PagoMensualController implements ActionListener, KeyListener {
             dlgA.cmbMes.addItem(meses[i]);
         }
     }
-
-    /**
-     * Este método establece las 10 columnas correspondientes a los campos.
+/**
+     * Configura las diez columnas de la tabla de pagos mensuales
+     * y establece el modelo en la tabla de la ventana.
      */
     public void configurarTabla() {
 
@@ -127,8 +140,8 @@ public class PagoMensualController implements ActionListener, KeyListener {
     }
 
     /**
-     * Este método obtiene los pagos desde el modelo y agrega cada registro como
-     * una fila de la tabla.
+     * Obtiene todos los pagos mensuales desde el modelo y agrega cada registro
+     * como una fila en la tabla.
      */
     public void cargarTabla() {
 
@@ -158,7 +171,8 @@ public class PagoMensualController implements ActionListener, KeyListener {
     }
 
     /**
-     * Filtro habilite o deshabilite su campo.
+     * Habilita o deshabilita los campos de filtrado según el estado
+     * de los CheckBox seleccionados.
      */
     public void habilitarFiltros() {
 
@@ -170,8 +184,10 @@ public class PagoMensualController implements ActionListener, KeyListener {
     }
 
     /**
-     * Este método utiliza la cédula del estudiante para consultar la base de
-     * datos aunque en el combo se muestre su nombre
+     * Consulta los pagos mensuales aplicando los filtros seleccionados
+     * de estudiante, mes y año, y muestra los resultados en la tabla.
+     * Para consultar por estudiante, utiliza su cédula aunque en el
+     * Combo se muestre su nombre.
      */
     public void mostrarMensualidades() {
 
@@ -246,8 +262,8 @@ public class PagoMensualController implements ActionListener, KeyListener {
     }
 
     /**
-     * Este método toma el mes y año seleccionados y abre la ventana con los
-     * registros de esa planilla.
+     * Obtiene el mes y año seleccionados, consulta los registros de esa
+     * planilla y abre la ventana donde se muestran sus detalles.
      */
     public void abrirPlanilla() {
 
@@ -268,6 +284,11 @@ public class PagoMensualController implements ActionListener, KeyListener {
         dlgPlanilla.setVisible(true);
     }
 
+     /**
+     * Obtiene el mes y año seleccionados para generar la planilla de pagos.
+     * Muestra un mensaje con el resultado de la operación y actualiza la tabla
+     * cuando se generan los pagos correctamente.
+     */
     public void generarPago() {
 
         String mes = dlgA.cmbMess.getSelectedItem().toString();

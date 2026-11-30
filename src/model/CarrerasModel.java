@@ -8,11 +8,20 @@ import javax.swing.table.DefaultTableModel;
 import pojo.Carreras;
 
 /**
+ * Clase encargada de realizar las operaciones de consulta, inserción,
+ * modificación y eliminación de carreras en la base de datos.
  *
  * @author Graciela
  */
 public class CarrerasModel {
 
+    /**
+     * Obtiene todas las carreras registradas en la base de datos y organiza su
+     * información en un modelo de tabla.
+     *
+     * @return modelo de tabla con los identificadores, nombres y grados de las
+     * carreras registradas.
+     */
     public DefaultTableModel mostrarCarreras() {
 
         String[] titulos = {"ID", "Nombre", "Grado"};
@@ -53,6 +62,14 @@ public class CarrerasModel {
         return modelo;
     }
 
+    /**
+     * Registra una nueva carrera en la base de datos utilizando la info
+     * contenida en el objeto recibido.
+     *
+     * @param carrera
+     * @return true si la carrera se inserta correctamente o false
+     * si no se realiza la operación.
+     */
     public boolean insertarCarrera(Carreras carrera) {
 
         Connection conexion = DataBaseConnection.getConnection();
@@ -86,6 +103,14 @@ public class CarrerasModel {
 
     }
 
+    
+    /**
+     * Modifica los datos de una carrera existente en la base de datos,
+     * utilizando su identificador.
+     * @param carrera
+     * @return true si la carrera se modifica correctamente o false
+     * si no se realiza la operación.
+     */
     public boolean modificarCarrera(Carreras carrera) {
 
         Connection conexion = DataBaseConnection.getConnection();
@@ -120,6 +145,13 @@ public class CarrerasModel {
 
     }
 
+    
+    /**
+     * Elimina una carrera de la base de datos utilizando su identificador.
+     * @param idCarrera
+     * @return true si la carrera se elimina correctamente o false
+     * si no se realiza la operación.
+     */
     public boolean eliminarCarrera(int idCarrera) {
 
         Connection conexion = DataBaseConnection.getConnection();
@@ -147,5 +179,5 @@ public class CarrerasModel {
         }
 
     }
-    
+
 }

@@ -1,6 +1,11 @@
 package controller;
 
 /**
+ * Controlador encargado de gestionar las operaciones relacionadas con los
+ * estudiantes Permite registrar, modificar, eliminar, mostrar y buscar
+ * estudiantes También administra la relación entre los estudiantes y sus
+ * carreras.
+ *
  *
  * @author Graciela
  */
@@ -308,7 +313,10 @@ public class EstudiantesController implements ActionListener, KeyListener {
 
     }
 
-    // Carga las carreras disponibles en el formulario.
+    /**
+     * Carga en el combo del formulario los nombres de las carreras disponibles,
+     * obtenidos mediante el modelo de carreras.
+     */
     public void cargarCarreras() {
 
         CarrerasModel carrerasModel = new CarrerasModel();
@@ -326,8 +334,8 @@ public class EstudiantesController implements ActionListener, KeyListener {
     }
 
     /**
-     * Busca el ID de una carrera a partir de su nombre. Busca el nombre
-     * seleccionado en la lista de carreras y devuelve su ID.
+     * Busca el identificador de una carrera a partir de su nombre Recorre las
+     * carreras registradas y compara sus nombres.
      *
      * @param nombreCarrera
      * @return Id de carrera.
@@ -352,7 +360,13 @@ public class EstudiantesController implements ActionListener, KeyListener {
         return 0;
     }
 
-    //Obtiene el nombre de una carrera a partir de su ID.
+    /**
+     * Busca el nombre de una carrera a partir de su identificador. 
+     * Recorre las carreras registradas hasta encontrar el ID indicado.
+     *
+     * @param idCarrera
+     * @return
+     */
     public String obtenerNombreCarrera(int idCarrera) {
 
         CarrerasModel carrerasModel = new CarrerasModel();

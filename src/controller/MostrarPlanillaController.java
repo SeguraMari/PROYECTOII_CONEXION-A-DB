@@ -3,13 +3,16 @@ package controller;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
-import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import model.PagosMensualesModel;
 import pojo.PagosMensuales;
 import view.DlgMostrarPlanilla;
 
 /**
+ * Controlador encargado de gestionar la visualización de la planilla
+ * de pagos mensuales
+ * Permite configurar la tabla, cargar los pagos correspondientes
+ * de un mes y año determinados y mostrar el total general de beneficios.
  *
  * @author Graciela
  */
@@ -29,9 +32,10 @@ public class MostrarPlanillaController implements ActionListener {
 
     }
 
-    /**
-     * Estas columnas corresponden a los campos de la tabla PagosMensuales de la
-     * BD.
+   /**
+     * Configura el modelo de la tabla de la planilla.
+     * Agrega las columnas correspondientes a los datos de los pagos
+     * mensuales y asigna el modelo a la tabla de la ventana.
      */
     public void configurarTabla() {
 
@@ -51,6 +55,15 @@ public class MostrarPlanillaController implements ActionListener {
         dlgA.tblPlanilla.setModel(modeloTabla);
     }
 
+    /**
+     * Busca y muestra los pagos mensuales correspondientes al mes y año
+     * recibidos como parámetros.
+     * Actualiza las filas de la tabla y calcula el total general
+     * de los beneficios de los pagos encontrados.
+     *
+     * @param mes mes de la planilla que quiera consultar.
+     * @param anio año de la planilla que quiera consultar.
+     */
     public void cargarPlanilla(String mes, int anio) {
 
         ArrayList<PagosMensuales> lista

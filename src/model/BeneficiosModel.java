@@ -9,11 +9,21 @@ import javax.swing.table.DefaultTableModel;
 import pojo.Beneficios;
 
 /**
+ * Clase encargada de realizar las operaciones de consulta, inserción,
+ * modificación y eliminación de beneficios en la base de datos.
  *
  * @author Graciela
  */
 public class BeneficiosModel {
 
+    
+    /**
+     * Obtiene todos los beneficios registrados en la base de datos
+     * y los organiza en un modelo de tabla para mostrarlos en la interfaz.
+     *
+     * @return modelo de tabla con los beneficios registrados. Si ocurre
+     * un error de conexión, retorna el modelo sin registros.
+     */
     public DefaultTableModel mostrarBeneficios() {
 
         String[] titulos = {"ID", "Nombre", "Descripción", "Monto"};
@@ -59,6 +69,14 @@ public class BeneficiosModel {
         return modelo;
     }
 
+    
+    /**
+     * Registra un nuevo beneficio en la base de datos utilizando
+     * la información contenida en el objeto recibido.
+     * @param beneficio
+     * @return true si el beneficio se inserta correctamente o false
+     * si no se realiza la operación.
+     */
     public boolean insertarBeneficio(Beneficios beneficio) {
 
         Connection conexion = DataBaseConnection.getConnection();
@@ -93,6 +111,14 @@ public class BeneficiosModel {
 
     }
 
+    
+    /**
+     * Actualiza la información de un beneficio existente en la base de datos,
+     * utilizando su identificador para localizar el registro.
+     * @param beneficio
+     * @return true si el beneficio se modifica correctamente o false
+     * si no se realiza la operación.
+     */
     public boolean modificarBeneficio(Beneficios beneficio) {
 
         Connection conexion = DataBaseConnection.getConnection();
@@ -128,6 +154,14 @@ public class BeneficiosModel {
 
     }
 
+    
+    /**
+     * 
+     * Elimina un beneficio de la base de datos utilizando su identificador.
+     * @param idBeneficio
+     * @return true si el beneficio se elimina correctamente o false
+     * si no se realiza la operación.
+     */
     public boolean eliminarBeneficio(int idBeneficio) {
 
         Connection conexion = DataBaseConnection.getConnection();

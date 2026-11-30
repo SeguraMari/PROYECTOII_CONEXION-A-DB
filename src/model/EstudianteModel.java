@@ -8,12 +8,21 @@ import javax.swing.table.DefaultTableModel;
 import pojo.Estudiante;
 
 /**
+ * Clase encargada de realizar las operaciones de consulta, inserción,
+ * modificación y eliminación de estudiantes en la base de datos.
+ *
  *
  * @author Graciela
  */
 public class EstudianteModel {
 
-    //Obtiene los est de MySQL.
+    /**
+     * Obtiene todos los estudiantes registrados en la base de datos
+     * y organiza su info en un modelo de tabla.
+     *
+     * @return modelo de tabla con los datos de los estudiantes registrados.
+     * Si no se establece la conexión retorna el modelo sin registros.
+     */
     public DefaultTableModel mostrarEstudiantes() {
 
         String[] titulos = {
@@ -69,7 +78,13 @@ public class EstudianteModel {
         return modelo;
     }
 
-    //Inserta un estudiante nuevo
+    /**
+     * Inserta un nuevo estudiante en la base de datos utilizando
+     * la información contenida en el objeto recibido.
+     * @param estudiante
+     * @return true si el estudiante se inserta correctamente o false
+     * si no se realiza la operación.
+     */
     public boolean insertarEstudiante(Estudiante estudiante) {
 
         Connection conexion = DataBaseConnection.getConnection();
@@ -120,7 +135,13 @@ public class EstudianteModel {
 
     }
 
-    //Actualiza sus datos utilizando el carnet
+    /**
+     * Actualiza los datos de un estudiante existente en la base de datos.
+     * Utiliza el carnet para identificar el registro que se desea modificar.
+     * @param estudiante
+     * @return true si los datos del estudiante se modifican correctamente
+     * o false si no se realiza la operación.
+     */
     public boolean modificarEstudiante(Estudiante estudiante) {
 
         Connection conexion = DataBaseConnection.getConnection();
@@ -170,7 +191,14 @@ public class EstudianteModel {
 
     }
 
-    //Elimina un estudiante mediante su carnet
+    /**
+     * Elimina un estudiante de la base de datos utilizando su carnet.
+     * Si el estudiante tiene pagos mensuales relacionados, muestra
+     * un mensaje indicando que no puede eliminarse.
+     * @param carnet
+     * @return true si el estudiante se elimina correctamente o false
+     * si no se realiza la operación.
+     */
     public boolean eliminarEstudiante(String carnet) {
 
         Connection conexion = DataBaseConnection.getConnection();
@@ -196,6 +224,7 @@ public class EstudianteModel {
 
         } catch (SQLException e) {
 
+            // Verifica si el estudiante tiene registros relacionados que impiden eliminarlo.
             if (e.getErrorCode() == 1451) {
                 System.out.println("No se puede eliminar el estudiante porque tiene pagos mensuales registrados.");
             } else {

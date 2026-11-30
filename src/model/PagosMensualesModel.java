@@ -8,11 +8,19 @@ import java.util.ArrayList;
 import pojo.PagosMensuales;
 
 /**
+ * Clase encargada de gestionar los pagos mensuales de los estudiantes. Permite
+ * consultar, insertar y buscar pagos, además de realizar cálculos de
+ * beneficios, deducciones, pagos netos y generación de planillas.
  *
  * @author Graciela
  */
 public class PagosMensualesModel {
 
+    /**
+     * Obtiene todos los pagos mensuales registrados en la base de datos.
+     *
+     * @return Lista con los pagos mensuales encontrados.
+     */
     public ArrayList<PagosMensuales> mostrarPagosMensuales() {
 
         ArrayList<PagosMensuales> lista = new ArrayList<>();
@@ -63,6 +71,13 @@ public class PagosMensualesModel {
 
     }
 
+    /**
+     * Registra un nuevo pago mensual en la base de datos.
+     *
+     * @param pago
+     * @return true si el pago se insertó correctamente y false si ocurrió un
+     * error
+     */
     public boolean insertarPagoMen(PagosMensuales pago) {
 
         Connection conexion = DataBaseConnection.getConnection();
@@ -109,6 +124,14 @@ public class PagosMensualesModel {
 
     }
 
+    /**
+     * Busca pagos mensuales aplicando filtros por estudiante, mes y año.
+     *
+     * @param estudiante
+     * @param mes
+     * @param anio
+     * @return Lista con los pagos mensuales que cumplen los filtros indicados.
+     */
     public ArrayList<PagosMensuales> buscarPagosMensuales(String estudiante, String mes, int anio) {
 
         ArrayList<PagosMensuales> lista = new ArrayList<>();
@@ -171,6 +194,12 @@ public class PagosMensualesModel {
 
     }
 
+    /**
+     * Calcula el monto total de los beneficios asignados a un estudiante.
+     *
+     * @param cedula
+     * @return Monto total de los beneficios asignados.
+     */
     public double calcularTotalBenefits(String cedula) {
 
         double total = 0;
@@ -213,6 +242,13 @@ public class PagosMensualesModel {
 
     }
 
+    /**
+     * Calcula la deducción correspondiente al seguro que equivale al 10% de los
+     * beneficios.
+     *
+     * @param totalBenefits
+     * @return Monto de la deducción del seguro.
+     */
     public double calcularDeducSeguro(double totalBenefits) {
 
         double deduccion = totalBenefits * 0.10;
@@ -220,6 +256,13 @@ public class PagosMensualesModel {
         return deduccion;
     }
 
+    /**
+     * Calcula la deducción correspondiente a la renta que equivale al 5% de los
+     * beneficios.
+     *
+     * @param totalBenefit
+     * @return Monto de la deducción de renta.
+     */
     public double calcularDeducRenta(double totalBenefit) {
 
         double deduccion = totalBenefit * 0.05;
@@ -227,6 +270,14 @@ public class PagosMensualesModel {
         return deduccion;
     }
 
+    /**
+     * Calcula el pago neto restando las deducciones al total de beneficios.
+     *
+     * @param totalBenefit
+     * @param deducSeguro
+     * @param deducRenta
+     * @return Monto final que recibirá el estudiante.
+     */
     public double calcularPagoNeto(double totalBenefit, double deducSeguro, double deducRenta) {
 
         double pagoNeto = totalBenefit - deducSeguro - deducRenta;
@@ -235,6 +286,13 @@ public class PagosMensualesModel {
 
     }
 
+    /**
+     * Verifica si un estudiante ya tiene un pago registrado para un mes y año determinados.
+     * @param cedula
+     * @param mes
+     * @param anio
+     * @return true si ya existe un pago para ese período y false si no existe.
+     */
     public boolean existePagoMensual(String cedula, String mes, int anio) {
 
         boolean existe = false;
@@ -274,6 +332,14 @@ public class PagosMensualesModel {
         return existe;
     }
 
+    /**
+     * Genera el pago mensual de un estudiante, calculando sus beneficios y deducciones.
+     * @param cedula
+     * @param mes
+     * @param anio
+     * @return true si el pago se generó correctamente y  false si el período no es válido,
+     * ya existe un pago u ocurrió un error.
+     */
     public boolean generarPagoMensual(String cedula, String mes, int anio) {
 
         if (!validarPeriodo(mes, anio)) {
@@ -309,6 +375,13 @@ public class PagosMensualesModel {
         return insertarPagoMen(pago);
     }
 
+    /**
+     * Genera los pagos mensuales de todos los estudiantes que tienen beneficios asignados
+     * para un mes y año determinados.
+     * @param mes
+     * @param anio
+     * @return Cantidad de pagos que se generaron correctamente.
+     */
     public int generarPlanilla(String mes, int anio) {
 
         int cantidadGenerada = 0;
@@ -359,6 +432,12 @@ public class PagosMensualesModel {
 
     }
 
+    /**
+     * Calcula el monto total de los pagos netos de una planilla para un mes y año determinados.
+     * @param mes
+     * @param anio
+     * @return Monto total de los pagos netos de la planilla.
+     */
     public double calcularTotalPlanilla(String mes, int anio) {
 
         double total = 0;
@@ -400,6 +479,13 @@ public class PagosMensualesModel {
 
     }
 
+    /**
+     * Verifica que el mes y año seleccionados correspondan al período actual o a uno futuro.
+     * @param mes
+     * @param anio
+     * @return  true si el período es válido y false si corresponde a un período anterior
+     * o si el nombre del mes no es válido.
+     */
     public boolean validarPeriodo(String mes, int anio) {
 
         java.util.Calendar fechaActual = java.util.Calendar.getInstance();

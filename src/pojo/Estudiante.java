@@ -4,6 +4,13 @@ package pojo;
 import java.util.Date;
 
 /**
+ * Clase que representa a un estudiante dentro del sistema
+ * de gestión estudiantil.
+ *
+ * Hereda de la clase Persona sus atributos y métodos relacionados con la información personal.
+ *
+ * Contiene los datos académicos del estudiante como el carnet, fechas de ingreso y egreso,
+ * y la carrera a la que pertenece.
  *
  * @author Graciela
  */

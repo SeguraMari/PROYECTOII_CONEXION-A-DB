@@ -24,6 +24,11 @@ import view.DlgNuevoEstudiante;
 import view.DlgPagoMensual;
 
 /**
+ * Controlador principal del sistema de gestión estudiantil.
+ * Se encarga de crear e inicializar las ventanas y controladores
+ * de los diferentes módulos del sistema.
+ * También administra los eventos de los botones de la ventana principal
+ * para abrir los módulos correspondientes.
  *
  * @author Graciela
  */
@@ -55,6 +60,17 @@ public class MainController implements ActionListener {
     private AsignarBeneficioController asigBeneficioController;
     private PagoMensualController pagoMensualController;
 
+    
+    
+    
+    /**
+     * Construye el controlador principal del sistema.
+     * Inicializa las ventanas de cada módulo, crea sus respectivos
+     * modelos y controladores, y registra los eventos de los botones
+     * de la ventana principal.
+     *
+     * @param frmPrincipal ventana principal del sistema de gestión estudiantil.
+     */
     public MainController(FrmGestionPrincipal frmPrincipal) {
 
         this.frmPrincipal = frmPrincipal;

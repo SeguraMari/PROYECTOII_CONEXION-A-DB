@@ -1,6 +1,12 @@
 package controller;
 
 /**
+ * Controlador encargado de gestionar las operaciones relacionadas con los
+ * beneficios dentro del sistema de gestión estudiantil
+ *
+ * Permite registrar, consultar, modificar y eliminar beneficios, también
+ * gestiona la búsqueda de beneficios mediante el campo de texto de la ventana
+ * principal.
  *
  * @author Graciela
  */
@@ -52,6 +58,10 @@ public class BeneficiosController implements ActionListener, KeyListener {
         cargarTabla();
     }
 
+    /**
+     * Carga los beneficios registrados en la base de datos
+     * y actualiza el modelo de la tabla de la ventana principal.
+     */
     public void cargarTabla() {
 
         modelT = beneModel.mostrarBeneficios();

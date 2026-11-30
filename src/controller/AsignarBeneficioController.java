@@ -14,7 +14,17 @@ import view.DlgAsignarBeneficio;
 import pojo.Estudiante;
 
 /**
+ *Controlador encargado de gestionar la asignación y eliminación
+ * de beneficios para los estudiantes dentro del sistema
  *
+ * Permite buscar estudiantes, consultar los beneficios disponibles,
+ * mostrar los beneficios asignados y realizar nuevas asignaciones
+ * o eliminaciones
+ *
+ * También gestiona los eventos de los botones de la vista
+ * DlgAsignarBeneficio
+ * 
+ * 
  * @author Graciela
  */
 public class AsignarBeneficioController implements ActionListener {
@@ -46,8 +56,10 @@ public class AsignarBeneficioController implements ActionListener {
     }
 
     /**
-     * Este metodo busca el nombre completo y obtiene la cedula del estudiante
-     * encontrado.
+     * Busca un estudiante por su nombre y obtiene
+     * su cédula para utilizarla en la asignación de beneficios
+     *
+     * Muestra un mensaje indicando si el estudiante fue encontrado
      */
     public void buscarEstudiante() {
 
@@ -81,8 +93,12 @@ public class AsignarBeneficioController implements ActionListener {
 
     }
 
-    /**
-     * Muestra los beneficios asignados al Est encontrado.
+   /**
+     * Carga en la lista los beneficios que tiene asignados
+     * el estudiante previamente buscado
+     *
+     * Obtiene las asignaciones del estudiante y consulta
+     * los nombres correspondientes a cada beneficio
      */
     public void cargarBeneficios() {
 
@@ -120,8 +136,10 @@ public class AsignarBeneficioController implements ActionListener {
     }
 
     /**
-     * Este metodo muestra los beneficios disponibles, aun cuando no se busque
-     * un Est.
+     * Carga en la lista los beneficios disponibles en el sistema
+     *
+     * Permite visualizar los beneficios registrados,
+     * independientemente de que se haya buscado un estudiante.
      */
     public void cargarBeneficiosDisponibles() {
 
@@ -143,8 +161,13 @@ public class AsignarBeneficioController implements ActionListener {
     }
 
     /**
-     * Este metodo toma el beneficio seleccionado busca su ID y lo guarda en la
-     * tabla BeneficiosEstudiantes
+     * Asigna al estudiante seleccionado un beneficio disponible
+     *
+     * Obtiene el identificador del beneficio seleccionado
+     * y registra la asignación correspondiente
+     *
+     * Verifica que exista un estudiante seleccionado y que
+     * se haya elegido un beneficio disponible.
      */
     public void agregarBeneficio() {
 
@@ -198,6 +221,15 @@ public class AsignarBeneficioController implements ActionListener {
 
     }
 
+    
+    /**
+     * Elimina la asignación de un beneficio al estudiante seleccionado.
+     *
+     * Busca el identificador de la asignación correspondiente
+     * y solicita realizar la eliminación
+     *
+     * Actualiza las listas después de realizar la operación.
+     */
     public void quitarBeneficio() {
 
         if (estudiante.getCedula() == null) {

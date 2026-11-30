@@ -2,7 +2,13 @@
 package pojo;
 
 /**
+ 
+ * Clase que representa la asignación de beneficios
+ * a los estudiantes dentro del sistema de gestión estudiantil.
  *
+ * Contiene el identificador de la asignación, la cédula
+ * del est y el identificador del beneficio asignado.
+ * 
  * @author Graciela
  */
 public class BeneficiosEstudiantes {
